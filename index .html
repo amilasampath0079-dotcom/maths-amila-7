@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 ශ්‍රේණිය ගණිතය - ද්විපාර්ශ්වික සමමිතිය (Bilateral Symmetry)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-grad: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #fef3c7 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+
+        body {
+            background: var(--bg-grad);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            border: 3px solid #ffffff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4338ca, #7e22ce, #db2777);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .teacher-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Start Screen */
+        .screen {
+            padding: 25px 20px;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-box {
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            color: #4338ca;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .rules-list {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: left;
+            margin: 18px 0;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .rules-list li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            list-style-position: inside;
+            color: #334155;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4f46e5;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 16px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            width: 100%;
+        }
+
+        /* Quiz Screen */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: #f1f5f9;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
+        .q-counter {
+            color: #4338ca;
+            font-size: 1rem;
+        }
+
+        .score-badge {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 1px solid #fde68a;
+        }
+
+        .progress-wrap {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+            width: 5%;
+            transition: width 0.4s ease;
+        }
+
+        .question-title {
+            text-align: center;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 14px;
+        }
+
+        .shape-name-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* 3D Folding Stage */
+        .stage-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 18px auto;
+            background: radial-gradient(circle, #ffffff 40%, #f1f5f9 100%);
+            border-radius: 22px;
+            border: 3px solid #cbd5e1;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05), 0 8px 20px rgba(0,0,0,0.06);
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+            background-size: 25px 25px;
+            pointer-events: none;
+        }
+
+        .fold-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+        }
+
+        /* Right half folding across exact center (150px, 150px) */
+        .folding-flap {
+            transform-origin: 150px 150px;
+            transition: transform 1.4s cubic-bezier(0.34, 1.35, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .folding-flap.folded {
+            transform: rotateY(-180deg);
+        }
+
+        .axis-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .answer-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .btn-true {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            font-size: 1.15rem;
+        }
+
+        .btn-false {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 1.15rem;
+        }
+
+        .btn-true:disabled, .btn-false:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback-box {
+            display: none;
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 10px;
+            text-align: center;
+            animation: popIn 0.35s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .feedback-correct {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .feedback-wrong {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .feedback-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .feedback-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-replay {
+            background: #f59e0b;
+            color: white;
+            font-size: 0.95rem;
+            padding: 10px 18px;
+        }
+
+        .btn-next {
+            background: #4f46e5;
+            color: white;
+            font-size: 1rem;
+            padding: 10px 24px;
+        }
+
+        /* Golden Certificate */
+        .cert-wrapper {
+            padding: 10px;
+            background: #fffbeb;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .golden-certificate {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 35%, #fde68a 70%, #fef9c3 100%);
+            border: 8px double #b45309;
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(180, 83, 9, 0.25), inset 0 0 25px rgba(245, 158, 11, 0.3);
+            color: #451a03;
+        }
+
+        .cert-corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border: 4px solid #d97706;
+        }
+        .tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+        .tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+        .bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+        .br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+        .cert-medal {
+            font-size: 3.2rem;
+            margin-bottom: 4px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .cert-header {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #92400e;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .cert-sub {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 14px;
+        }
+
+        .cert-student-name {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            border-bottom: 2px dashed #b45309;
+            display: inline-block;
+            padding: 4px 24px;
+            margin: 8px 0 14px 0;
+        }
+
+        .cert-body {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #451a03;
+            margin-bottom: 16px;
+        }
+
+        .cert-stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.75);
+            border: 2px solid #d97706;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.82rem;
+            color: #78350f;
+            font-weight: 600;
+        }
+
+        .stat-item strong {
+            font-size: 1.35rem;
+            color: #92400e;
+            font-weight: 800;
+        }
+
+        .grade-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(180, 83, 9, 0.4);
+            border: 2px solid #fef3c7;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 20px;
+            padding-top: 10px;
+            font-size: 0.88rem;
+            color: #78350f;
+        }
+
+        .sig-line {
+            border-top: 1.5px solid #78350f;
+            padding-top: 4px;
+            font-weight: 700;
+            min-width: 140px;
+        }
+
+        .share-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: white;
+        }
+
+        .btn-restart {
+            background: #64748b;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 420px) {
+            .header h1 { font-size: 1.25rem; }
+            .stage-wrapper { transform: scale(0.92); margin-bottom: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📐 ගණිතය - 7 ශ්‍රේණිය</h1>
+        <p>පාඩම: ද්විපාර්ශ්වික සමමිතිය (Bilateral Symmetry)</p>
+        <div class="teacher-badge">සැකසුම: අමිල සම්පත්</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="welcome-box">
+            <h2>ආයුබෝවන් දුවේ පුතේ! 👋</h2>
+            <p>හැඩතල සහ රූප සටහන්වල හරි මැදින් ඇඳ ඇති <strong>සමමිතික අක්ෂය</strong> නිවැරදිදැයි පරීක්ෂා කරමු.</p>
+            
+            <ul class="rules-list">
+                <li>🔹 මුළු ප්‍රශ්න ගණන <strong>20 කි</strong>.</li>
+                <li>🔹 සෑම රූපයකම හරි මැදින් කඩ ඉරක් (සමමිතික අක්ෂය) ලකුණු කර ඇත.</li>
+                <li>🔹 එම අක්ෂය දිගේ රූපය නැමූ විට දෙපස <strong>හරියටම සමපාත වේ නම් "හරි ✅"</strong> ලෙසද, <strong>සමපාත නොවේ නම් "වැරදි ❌"</strong> ලෙසද තෝරන්න.</li>
+                <li>🔹 නිවැරදි පිළිතුරකට <strong>ලකුණු 2 බැගින්</strong> හිමිවන අතර රූපය සජීවීව නැමෙන ආකාරය ඔබට දැකගත හැක!</li>
+                <li>🔹 අවසානයේ <strong>A, B, C, D සාමාර්ථය</strong> සහිත රන්වන් සහතික පත්‍රයක් හිමිවේ.</li>
+            </ul>
+
+            <div class="input-group">
+                <label for="studentName">ඔබේ නම ඇතුළත් කරන්න:</label>
+                <input type="text" id="studentName" placeholder="උදා: කසුන් පෙරේරා" autocomplete="off">
+            </div>
+
+            <button class="btn btn-primary" onclick="startQuiz()">වැඩසටහන ආරම්භ කරන්න 🚀</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="status-bar">
+            <span class="q-counter" id="qCounter">ප්‍රශ්නය 1 / 20</span>
+            <span class="score-badge" id="scoreBadge">ලකුණු: 0 / 40</span>
+        </div>
+        <div class="progress-wrap">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-title">
+            මෙම රූපයේ හරි මැදින් ඇඳ ඇති සමමිතික අක්ෂය නිවැරදිද?
+            <br><span class="shape-name-tag" id="shapeNameTag">හැඩතලය</span>
+        </div>
+
+        <div class="stage-wrapper">
+            <div class="grid-bg"></div>
+            <!-- Base Static Layer (Left Half + Full Ghost Guide) -->
+            <svg id="baseSvg" class="fold-layer" viewBox="0 0 300 300"></svg>
+            <!-- Folding Right Half Layer -->
+            <svg id="flapSvg" class="fold-layer folding-flap" viewBox="0 0 300 300"></svg>
+            <!-- Exact Center Axis Line Overlay -->
+            <svg id="axisSvg" class="axis-overlay" viewBox="0 0 300 300">
+                <defs>
+                    <marker id="arrowTop" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                        <path d="M 1 7 L 4 1 L 7 7 Z" fill="#dc2626"/>
+                    </marker>
+                    <marker id="arrowBot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                        <path d="M 1 1 L 4 7 L 7 1 Z" fill="#dc2626"/>
+                    </marker>
+                </defs>
+                <!-- White halo behind axis for crisp visibility -->
+                <line x1="150" y1="14" x2="150" y2="286" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+                <!-- Red dashed center symmetry axis -->
+                <line x1="150" y1="18" x2="150" y2="282" stroke="#dc2626" stroke-width="3" stroke-dasharray="8,5" marker-start="url(#arrowTop)" marker-end="url(#arrowBot)"/>
+                <rect x="96" y="2" width="108" height="18" rx="9" fill="#dc2626"/>
+                <text x="150" y="14" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">සමමිතික අක්ෂය</text>
+            </svg>
+        </div>
+
+        <div class="answer-buttons" id="answerButtons">
+            <button class="btn btn-true" id="btnTrue" onclick="submitAnswer(true)">හරි ✅</button>
+            <button class="btn btn-false" id="btnFalse" onclick="submitAnswer(false)">වැරදි ❌</button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="feedback-desc" id="feedbackDesc"></div>
+            <div class="action-row">
+                <button class="btn btn-replay" onclick="replayFold()">🔄 නැවත නැමෙන ආකාරය බලන්න</button>
+                <button class="btn btn-next" id="btnNext" onclick="nextQuestion()">ඊළඟ ප්‍රශ්නය ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result / Certificate Screen -->
+    <div id="resultScreen" class="screen">
+        <div class="cert-wrapper">
+            <div class="golden-certificate" id="certificateArea">
+                <div class="cert-corner tl"></div>
+                <div class="cert-corner tr"></div>
+                <div class="cert-corner bl"></div>
+                <div class="cert-corner br"></div>
+
+                <div class="cert-medal">🏆</div>
+                <div class="cert-header">ඇගයීම් සහතික පත්‍රය</div>
+                <div class="cert-sub">ගණිතය - 7 ශ්‍රේණිය | ද්විපාර්ශ්වික සමමිතිය</div>
+
+                <p style="font-size: 0.92rem; font-weight: 600;">මෙම සහතික පත්‍රය පිරිනමනු ලබන්නේ,</p>
+                <div class="cert-student-name" id="certStudentName">ශිෂ්‍යයාගේ නම</div>
+
+                <p class="cert-body">
+                    7 ශ්‍රේණිය ගණිතය විෂය නිර්දේශයේ <strong>“ද්විපාර්ශ්වික සමමිතිය”</strong> පාඩමට අදාළ අන්තර්ක්‍රියාකාරී ප්‍රායෝගික පරීක්ෂණය සාර්ථකව සම්පූර්ණ කර පහත සඳහන් ප්‍රතිඵල ලබා ගත් බවට මෙයින් සහතික කරමු.
+                </p>
+
+                <div class="cert-stats">
+                    <div class="stat-item">
+                        <span>නිවැරදි පිළිතුරු</span>
+                        <strong id="certCorrect">0 / 20</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>මුළු ලකුණු</span>
+                        <strong id="certScore">0 / 40</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>සාමාර්ථය</span>
+                        <div class="grade-circle" id="certGrade">A</div>
+                    </div>
+                </div>
+
+                <div class="cert-footer">
+                    <div style="text-align: left;">
+                        <div id="certDate" style="font-weight: 700;">දිනය: 2026</div>
+                        <div style="font-size: 0.8rem;">සජීවී ගණිත ඇගයීම</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="sig-line">අමිල සම්පත්</div>
+                        <div style="font-size: 0.8rem;">ගණිතය ආචාර්ය</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="share-actions">
+            <button class="btn btn-download" onclick="downloadCertificate()">📥 සහතික පත්‍රය පින්තූරයක් ලෙස Save කරගන්න</button>
+            <button class="btn btn-whatsapp" onclick="shareToWhatsApp()">📲 ප්‍රතිඵලය WhatsApp හරහා ගුරුතුමාට යොමු කරන්න</button>
+            <button class="btn btn-restart" onclick="location.reload()">🔁 නැවත උත්සාහ කරන්න</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // All 20 shapes are mathematically centered at (150, 150) so the vertical axis x=150 splits them right through the middle.
+    // Some are rotated so that the vertical line x=150 represents a diagonal or non-symmetrical line through the exact center.
+    const questions = [
+        {
+            name: "සමපාද ත්‍රිකෝණය (Equilateral Triangle)",
+            isSymmetric: true,
+            color: "#3b82f6",
+            stroke: "#1d4ed8",
+            shapeSVG: `<polygon points="150,45 55,235 245,235" />`,
+            explanation: "සමපාද ත්‍රිකෝණයේ ශීර්ෂයේ සිට පාදයේ මධ්‍ය ලක්ෂ්‍යයට ඇඳි මෙම රේඛාව දිගේ නැමූ විට දෙපස හරියටම එක මත එක සමපාත වේ."
+        },
+        {
+            name: "විෂමපාද ත්‍රිකෝණය (Scalene Triangle)",
+            isSymmetric: false,
+            color: "#f97316",
+            stroke: "#c2410c",
+            shapeSVG: `<polygon points="150,55 45,235 215,235" />`,
+            explanation: "විෂමපාද ත්‍රිකෝණයක පාද තුනම අසමාන බැවින් මැදින් නැමූ විට වම් සහ දකුණු කොටස් එක මත එක සමපාත නොවේ."
+        },
+        {
+            name: "සමචතුරස්‍රය - සිරස් අක්ෂය (Square)",
+            isSymmetric: true,
+            color: "#10b981",
+            stroke: "#047857",
+            shapeSVG: `<rect x="65" y="65" width="170" height="170" />`,
+            explanation: "සමචතුරස්‍රයේ සම්මුඛ පාදවල මධ්‍ය ලක්ෂ්‍ය යා කරන අක්ෂය දිගේ නැමූ විට දෙපස 100%ක් සමපාත වේ."
+        },
+        {
+            name: "සෘජුකෝණාස්‍රය - විකර්ණය දිගේ (Rectangle Diagonal)",
+            isSymmetric: false,
+            color: "#ec4899",
+            stroke: "#be185d",
+            // Rectangle rotated so its diagonal lies exactly on x=150
+            shapeSVG: `<g transform="translate(150,150) rotate(56.31) translate(-150,-150)">
+                         <rect x="60" y="90" width="180" height="120" />
+                       </g>`,
+            explanation: "සෘජුකෝණාස්‍රයක විකර්ණයක් යනු සමමිතික අක්ෂයක් නොවේ! විකර්ණය දිගේ නැමූ විට මුළු දෙක එක මත සමපාත නොවී පිටතට පනී."
+        },
+        {
+            name: "සමද්විපාද ත්‍රිකෝණය (Isosceles Triangle)",
+            isSymmetric: true,
+            color: "#8b5cf6",
+            stroke: "#5b21b6",
+            shapeSVG: `<polygon points="150,40 75,245 225,245" />`,
+            explanation: "සමාන පාද දෙක හමුවන ශීර්ෂය හරහා ඇඳි මෙම රේඛාව සමද්විපාද ත්‍රිකෝණයේ සමමිතික අක්ෂයයි."
+        },
+        {
+            name: "සමාන්තරාස්‍රය (Parallelogram)",
+            isSymmetric: false,
+            color: "#eab308",
+            stroke: "#a16207",
+            shapeSVG: `<polygon points="95,75 245,75 205,225 55,225" />`,
+            explanation: "සමාන්තරාස්‍රයකට සමමිතික අක්ෂ නොමැත. මැදින් නැමූ විට ඇල වූ පාද එක මත එක සමපාත නොවේ."
+        },
+        {
+            name: "රොම්බසය - විකර්ණය දිගේ (Rhombus)",
+            isSymmetric: true,
+            color: "#06b6d4",
+            stroke: "#0e7490",
+            shapeSVG: `<polygon points="150,45 235,150 150,255 65,150" />`,
+            explanation: "රොම්බසයක විකර්ණ දෙකම සමමිතික අක්ෂ වේ. මෙම විකර්ණය දිගේ නැමූ විට දෙපස හරියටම සමපාත වේ."
+        },
+        {
+            name: "සමද්විපාද ත්‍රපීසියම (Isosceles Trapezium)",
+            isSymmetric: true,
+            color: "#14b8a6",
+            stroke: "#0f766e",
+            shapeSVG: `<polygon points="95,75 205,75 245,225 55,225" />`,
+            explanation: "සමාන්තර නොවන පාද දෙක සමාන වන සමද්විපාද ත්‍රපීසියමට මැදින් එක් සමමිතික අක්ෂයක් ඇත."
+        },
+        {
+            name: "සෘජුකෝණී ත්‍රපීසියම (Right Trapezium)",
+            isSymmetric: false,
+            color: "#f43f5e",
+            stroke: "#be123c",
+            shapeSVG: `<polygon points="75,75 185,75 235,225 75,225" />`,
+            explanation: "එක් පසක් සෘජුකෝණී වන මෙම ත්‍රපීසියමේ දෙපස හැඩය වෙනස් බැවින් සමපාත නොවේ."
+        },
+        {
+            name: "සවිධි පංචාස්‍රය (Regular Pentagon)",
+            isSymmetric: true,
+            color: "#6366f1",
+            stroke: "#3730a3",
+            shapeSVG: `<polygon points="150,45 248,116 211,232 89,232 52,116" />`,
+            explanation: "සවිධි පංචාස්‍රයේ ශීර්ෂයක් සහ ප්‍රතිවිරුද්ධ පාදයේ මධ්‍ය ලක්ෂ්‍යය යා කරන මෙම රේඛාව සමමිතික අක්ෂයකි."
+        },
+        {
+            name: "සවිධි ෂඩාස්‍රය (Regular Hexagon)",
+            isSymmetric: true,
+            color: "#22c55e",
+            stroke: "#15803d",
+            shapeSVG: `<polygon points="150,45 241,97.5 241,202.5 150,255 59,202.5 59,97.5" />`,
+            explanation: "සවිධි ෂඩාස්‍රයේ සම්මුඛ ශීර්ෂ යා කරන මෙම අක්ෂය දිගේ නැමූ විට දෙපස මනාව සමපාත වේ."
+        },
+        {
+            name: "අර්ධ වෘත්තය (Semicircle)",
+            isSymmetric: true,
+            color: "#0ea5e9",
+            stroke: "#0369a1",
+            shapeSVG: `<path d="M 55,195 A 95,95 0 0,1 245,195 Z" />`,
+            explanation: "අර්ධ වෘත්තයක විෂ්කම්භයට ලම්බකව මැදින් ඇඳි රේඛාව එහි ඇති එකම සමමිතික අක්ෂයයි."
+        },
+        {
+            name: "සමනලයා (Butterfly)",
+            isSymmetric: true,
+            color: "#d946ef",
+            stroke: "#86198f",
+            shapeSVG: `<path d="M 150,95 C 125,45 55,45 60,115 C 63,145 95,155 125,155 C 85,165 65,215 95,240 C 120,255 142,220 150,195 C 158,220 180,255 205,240 C 235,215 215,165 175,155 C 205,155 237,145 240,115 C 245,45 175,45 150,95 Z" />`,
+            explanation: "ස්වභාවධර්මයේ ද්විපාර්ශ්වික සමමිතියට හොඳම උදාහරණයකි. සමනලයාගේ වම් සහ දකුණු පියාපත් හරියටම සමපාත වේ."
+        },
+        {
+            name: "හදවතේ හැඩය (Heart Shape)",
+            isSymmetric: true,
+            color: "#ef4444",
+            stroke: "#991b1b",
+            shapeSVG: `<path d="M 150,245 C 150,245 50,175 50,105 C 50,65 85,45 115,45 C 135,45 145,60 150,72 C 155,60 165,45 185,45 C 215,45 250,65 250,105 C 250,175 150,245 150,245 Z" />`,
+            explanation: "හදවතේ හැඩය මැදින් නැමූ විට වම් සහ දකුණු අර්ධ දෙක එක මත එක හරියටම සමපාත වේ."
+        },
+        {
+            name: "තේ පෝච්චිය (Teapot)",
+            isSymmetric: false,
+            color: "#f59e0b",
+            stroke: "#b45309",
+            shapeSVG: `<path d="M 115,85 L 185,85 L 195,110 C 215,120 220,165 200,205 L 100,205 C 80,165 85,120 105,110 Z M 195,125 C 230,120 235,175 198,180 M 102,165 L 65,120 L 75,112 L 105,145" />`,
+            explanation: "තේ පෝච්චියේ එක් පසක අඬුවත් අනෙක් පස කටත් (Spout) ඇති බැවින් එය ද්විපාර්ශ්වික සමමිතික රූපයක් නොවේ."
+        },
+        {
+            name: "ඉංග්‍රීසි 'A' අකුර (Letter A)",
+            isSymmetric: true,
+            color: "#2563eb",
+            stroke: "#1e40af",
+            shapeSVG: `<path d="M 150,45 L 70,245 L 105,245 L 122,198 L 178,198 L 195,245 L 230,245 Z M 150,95 L 132,168 L 168,168 Z" fill-rule="evenodd" />`,
+            explanation: "ඉංග්‍රීසි 'A' අකුරේ හරි මැදින් සිරස් අතට ඇඳි රේඛාව එහි සමමිතික අක්ෂයයි."
+        },
+        {
+            name: "ඉංග්‍රීසි 'S' අකුර (Letter S)",
+            isSymmetric: false,
+            color: "#db2777",
+            stroke: "#9d174d",
+            shapeSVG: `<path d="M 205,85 C 195,55 110,50 98,95 C 88,135 135,145 162,155 C 195,168 205,215 165,235 C 125,250 90,225 90,200 L 120,195 C 122,212 145,218 160,208 C 175,198 170,180 145,170 C 110,158 68,142 75,95 C 82,42 185,35 220,75 Z" />`,
+            explanation: "'S' අකුර මැදින් නැමූ විට ඉහළ වක්‍රය වම් පසටත් පහළ වක්‍රය දකුණු පසටත් පිහිටන බැවින් සමපාත නොවේ."
+        },
+        {
+            name: "ඉංග්‍රීසි 'H' අකුර (Letter H)",
+            isSymmetric: true,
+            color: "#059669",
+            stroke: "#065f46",
+            shapeSVG: `<polygon points="85,55 118,55 118,132 182,132 182,55 215,55 215,245 182,245 182,165 118,165 118,245 85,245" />`,
+            explanation: "'H' අකුර හරි මැදින් නැමූ විට වම් සිරස් තීරුව සහ දකුණු සිරස් තීරුව හරියටම සමපාත වේ."
+        },
+        {
+            name: "ඉංග්‍රීසි 'Z' අකුර (Letter Z)",
+            isSymmetric: false,
+            color: "#7c3aed",
+            stroke: "#4c1d95",
+            shapeSVG: `<polygon points="80,60 220,60 220,90 120,210 220,210 220,240 80,240 80,210 180,90 80,90" />`,
+            explanation: "'Z' අකුරට සමමිතික අක්ෂ නොමැත. මැදින් නැමූ විට කොටස් එක මත එක සමපාත නොවේ."
+        },
+        {
+            name: "සරුංගලය / දියමන්ති හැඩය (Kite)",
+            isSymmetric: true,
+            color: "#ea580c",
+            stroke: "#9a3412",
+            shapeSVG: `<polygon points="150,40 235,120 150,255 65,120" />`,
+            explanation: "සරුංගලයක ප්‍රධාන විකර්ණය දිගේ නැමූ විට දෙපස පිහිටි ත්‍රිකෝණ දෙක හරියටම සමපාත වේ."
+        }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let studentName = "";
+    let answered = false;
+
+    function startQuiz() {
+        const nameInput = document.getElementById("studentName").value.trim();
+        if (!nameInput) {
+            alert("කරුණාකර ඔබේ නම ඇතුළත් කරන්න!");
+            document.getElementById("studentName").focus();
+            return;
+        }
+        studentName = nameInput;
+        document.getElementById("startScreen").classList.remove("active");
+        document.getElementById("quizScreen").classList.add("active");
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        answered = false;
+        const q = questions[currentIdx];
+
+        document.getElementById("qCounter").innerText = `ප්‍රශ්නය ${currentIdx + 1} / ${questions.length}`;
+        document.getElementById("scoreBadge").innerText = `ලකුණු: ${score} / 40`;
+        document.getElementById("progressFill").style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+        document.getElementById("shapeNameTag").innerText = q.name;
+
+        const btnTrue = document.getElementById("btnTrue");
+        const btnFalse = document.getElementById("btnFalse");
+        btnTrue.disabled = false;
+        btnFalse.disabled = false;
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        feedbackBox.style.display = "none";
+        feedbackBox.className = "feedback-box";
+
+        const flapSvg = document.getElementById("flapSvg");
+        flapSvg.classList.remove("folded");
+
+        // Render left half on baseSvg + faint dashed outline of right half so user sees original full shape during fold
+        const baseSvg = document.getElementById("baseSvg");
+        baseSvg.innerHTML = `
+            <defs>
+                <clipPath id="leftClip">
+                    <rect x="0" y="0" width="150" height="300" />
+                </clipPath>
+                <clipPath id="rightClipGhost">
+                    <rect x="150" y="0" width="150" height="300" />
+                </clipPath>
+            </defs>
+            <!-- Faint ghost outline of right side -->
+            <g clip-path="url(#rightClipGhost)" fill="${q.color}" fill-opacity="0.15" stroke="${q.stroke}" stroke-width="2" stroke-dasharray="4,4">
+                ${q.shapeSVG}
+            </g>
+            <!-- Solid Left Half -->
+            <g clip-path="url(#leftClip)" fill="${q.color}" fill-opacity="0.82" stroke="${q.stroke}" stroke-width="3.5" stroke-linejoin="round">
+                ${q.shapeSVG}
+            </g>
+        `;
+
+        // Render Right Half on flapSvg which rotates 180deg around exact center x=150
+        flapSvg.innerHTML = `
+            <defs>
+                <clipPath id="rightClip">
+                    <rect x="150" y="0" width="150" height="300" />
+                </clipPath>
+            </defs>
+            <g clip-path="url(#rightClip)" fill="${q.color}" fill-opacity="0.78" stroke="${q.stroke}" stroke-width="3.5" stroke-linejoin="round">
+                ${q.shapeSVG}
+            </g>
+        `;
+    }
+
+    function submitAnswer(userChoice) {
+        if (answered) return;
+        answered = true;
+
+        const q = questions[currentIdx];
+        const isCorrect = (userChoice === q.isSymmetric);
+
+        document.getElementById("btnTrue").disabled = true;
+        document.getElementById("btnFalse").disabled = true;
+
+        // Trigger 3D fold across center axis (x=150)
+        const flapSvg = document.getElementById("flapSvg");
+        flapSvg.classList.add("folded");
+
+        if (isCorrect) {
+            score += 2;
+            correctCount++;
+            document.getElementById("scoreBadge").innerText = `ලකුණු: ${score} / 40`;
+        }
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        const feedbackTitle = document.getElementById("feedbackTitle");
+        const feedbackDesc = document.getElementById("feedbackDesc");
+        const btnNext = document.getElementById("btnNext");
+
+        feedbackBox.style.display = "block";
+        if (isCorrect) {
+            feedbackBox.classList.add("feedback-correct");
+            feedbackTitle.innerText = "🎉 නිවැරදියි! (+2 ලකුණු)";
+        } else {
+            feedbackBox.classList.add("feedback-wrong");
+            feedbackTitle.innerText = "❌ වැරදියි! (0 ලකුණු)";
+        }
+
+        const foldResultText = q.isSymmetric 
+            ? "<strong>නිරීක්ෂණය:</strong> අක්ෂය දිගේ නැමූ විට දකුණු අර්ධය වම් අර්ධය මත <strong>හරියටම සමපාත වේ</strong>."
+            : "<strong>නිරීක්ෂණය:</strong> අක්ෂය දිගේ නැමූ විට දකුණු අර්ධය වම් අර්ධය මත <strong>සමපාත නොවේ</strong>.";
+
+        feedbackDesc.innerHTML = `${foldResultText}<br>${q.explanation}`;
+
+        if (currentIdx === questions.length - 1) {
+            btnNext.innerText = "රන්වන් සහතික පත්‍රය ලබාගන්න 🏆";
+        } else {
+            btnNext.innerText = "ඊළඟ ප්‍රශ්නය ➔";
+        }
+    }
+
+    function replayFold() {
+        const flapSvg = document.getElementById("flapSvg");
+        flapSvg.classList.remove("folded");
+        setTimeout(() => {
+            flapSvg.classList.add("folded");
+        }, 120);
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if (currentIdx < questions.length) {
+            loadQuestion();
+        } else {
+            showCertificate();
+        }
+    }
+
+    function calculateGrade(points) {
+        if (points >= 30) return "A";      // 75% - 100%
+        if (points >= 26) return "B";      // 65% - 74%
+        if (points >= 20) return "C";      // 50% - 64%
+        return "D";                        // Below 50%
+    }
+
+    function showCertificate() {
+        document.getElementById("quizScreen").classList.remove("active");
+        document.getElementById("resultScreen").classList.add("active");
+
+        const grade = calculateGrade(score);
+        const today = new Date().toLocaleDateString('si-LK', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        document.getElementById("certStudentName").innerText = studentName;
+        document.getElementById("certCorrect").innerText = `${correctCount} / 20`;
+        document.getElementById("certScore").innerText = `${score} / 40`;
+        document.getElementById("certGrade").innerText = grade;
+        document.getElementById("certDate").innerText = `දිනය: ${today}`;
+    }
+
+    function downloadCertificate() {
+        const certElement = document.getElementById("certificateArea");
+        html2canvas(certElement, { scale: 2, useCORS: true }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = `Symmetry_Certificate_${studentName.replace(/\s+/g, '_')}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+
+    function shareToWhatsApp() {
+        const grade = calculateGrade(score);
+        const message = `🏆 *ගණිතය - 7 ශ්‍රේණිය (ද්විපාර්ශ්වික සමමිතිය)*
+
+` +
+                        `👤 *ශිෂ්‍යයාගේ නම:* ${studentName}
+` +
+                        `✅ *නිවැරදි පිළිතුරු:* ${correctCount} / 20
+` +
+                        `⭐ *මුළු ලකුණු:* ${score} / 40
+` +
+                        `🏅 *සාමාර්ථය:* ${grade}
+
+` +
+                        `සැකසුම: අමිල සම්පත් ගුරුතුමා`;
+        
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, "_blank");
+    }
+</script>
+
+</body>
+</html>
